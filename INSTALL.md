@@ -73,6 +73,18 @@ python3 claude/skills/webapp-testing/examples/local_smoke.py http://127.0.0.1:81
 
 ## 6. 维护和移除
 
-安装完成后不依赖原压缩包。升级时先将新版本装到另一个空目录，比较差异。移除时仅处理当时清单中由本次安装新增且未修改的文件。请保留已有的全局配置、账号目录和其他人的修改，切勿整体删除 `.claude`。
+安装完成后不依赖原压缩包。升级整套配置时，先将新版本装到另一个空目录，比较差异。
+
+**只更新全局指令** 时，先备份当前的 `~/.claude/CLAUDE.md`。可在新版包根目录用 VS Code 对比两个文件，左侧为新版，右侧为已安装版本。自定义安装请替换右侧路径。
+
+```sh
+code --diff "claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+```
+
+没有 `code` 命令时，可在编辑器中手动比较。将需要的规则合并到右侧的本地配置文件，保留已有定制和组织要求。新版默认用中文回复，可在第一节调整。避免把个人规则写回公开仓库。
+
+手动合并后，`--check` 会将定制文件列为 `DIFFERENT`。若其余组件已安装，可用 `python3 install.py --check --skip-instructions` 单独检查 Skills 和 Agents。重新开启会话后检查全局指令是否载入。
+
+移除时仅处理当时清单中由本次安装新增且未修改的文件。请保留已有的全局配置、账号目录和其他人的修改，切勿整体删除 `.claude`。
 
 维护者可以在包根目录运行 `python3 -B -m unittest discover -s tests -v`。测试使用临时目录。
