@@ -1,10 +1,10 @@
 ---
-name: webgen-benchmark-authoring
-description: "Author-only workflow for web benchmark briefs, reference builds, black-box tests, walkthroughs, visual rubrics and final audits. Invoke explicitly with the desired stage. Never load into an evaluated candidate."
+name: interactive-benchmark-authoring
+description: "Author-only workflow for interactive application benchmark briefs, reference builds, black-box tests, walkthroughs, visual rubrics and final audits. Invoke explicitly with the desired stage. Never load into an evaluated candidate."
 disable-model-invocation: true
 ---
 
-# Web benchmark authoring
+# Interactive benchmark authoring
 
 Use this only in an approved author environment. Follow the requested stage. With no stage, start with read-only discovery and report the next decision. A request for analysis never licenses edits, uploads or submission.
 

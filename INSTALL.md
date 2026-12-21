@@ -2,22 +2,22 @@
 
 ## 1. 准备
 
-确认使用的是公司允许的 **Claude Code**。在 Claude Code 中输入 `/status` 查看配置来源。组织管理的策略优先。通过获准渠道取得配置包，在提交目录和待评测环境之外解压。无需把个人 GitHub 登录信息带到另一台电脑。
+请先准备好 **Claude Code**。在 Claude Code 中输入 `/status` 查看配置来源。组织管理的策略优先。将配置包解压到项目目录之外。
 
 在终端进入包含 `install.py` 和 `claude/` 的目录。检查脚本与预览清单。安装需 Python 3.9 或以上，不需要 pip、管理员权限或网络。已有 Claude Code 账号、模型和权限保持不变。
 
 <a id="scope"></a>
 ## 2. 选择安装范围
 
-**仅用于一个作者工作区** 时，建议用 `--target` 指向该工作区的 `.claude` 目录。把示例路径替换为实际位置，确保它在正式提交目录之外。若项目要求目录内容完全固定，选择专用作者账号下的用户级安装。
+**仅用于一个项目** 时，用 `--target` 指向该项目的 `.claude` 目录。把示例路径替换为实际位置。若不希望改动项目文件，可选择用户级安装。
 
 ```sh
-python3 install.py --target "/path/to/author-workspace/.claude"
-python3 install.py --target "/path/to/author-workspace/.claude" --apply
-python3 install.py --target "/path/to/author-workspace/.claude" --check
+python3 install.py --target "/path/to/project/.claude"
+python3 install.py --target "/path/to/project/.claude" --apply
+python3 install.py --target "/path/to/project/.claude" --check
 ```
 
-**用户级安装** 适合空白的专用作者账号。它会影响该用户的所有 Claude Code 项目。若同一台机器也运行独立评测，确保评测运行环境不会读取作者配置。
+**用户级安装** 适合在多个项目中复用同一套配置。它会影响该用户的所有 Claude Code 项目。若同一台机器也运行独立评测，确保评测运行环境不会读取作者配置。
 
 macOS / Linux
 
@@ -51,11 +51,11 @@ py -3 install.py --check
 
 `--check` 逐文件比较内容，全部一致时退出码为 0。它只验证文件，无法判断平台策略、模型权限或自动调用效果。
 
-在目标作者工作区启动新的 Claude Code 会话。输入 `/` 查找 `threejs-realism`、`deterministic-simulation` 和 `webgen-benchmark-authoring`。试用下列只读请求。
+在目标项目启动新的 Claude Code 会话。输入 `/` 查找 `code-reviewer`、`webapp-testing` 和 `threejs-realism`。试用下列只读请求。
 
 ```text
-/webgen-benchmark-authoring inspect
-仅列出当前目录有证据支持的要求和缺失材料。没有正式材料时说明未知项，不执行命令或写文件。
+/code-reviewer
+只读审查当前改动。如果没有改动，请说明情况并停止。
 ```
 
 再试「请用 principal-architect 只读审阅这个目录的模块边界，报告依据，不要修改文件」。若找不到配置，核对工作目录、同名技能、组织设置和当前版本。可参考 [Claude Code 设置](https://code.claude.com/docs/en/settings)、[Skills](https://code.claude.com/docs/en/skills) 和 [Subagents](https://code.claude.com/docs/en/sub-agents)。
